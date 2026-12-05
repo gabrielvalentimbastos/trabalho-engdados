@@ -12,7 +12,8 @@ O esquema relacional usado é o da disciplina: [`sql/universidade-dump-engdados.
 
 ## Vídeos
 
-- Parte 1 (CRUD PostgreSQL) e parte 2 (CRUD MongoDB): _link do vídeo_
+- Parte 1 (CRUD PostgreSQL): https://www.youtube.com/watch?v=Iv9eV3P5GBM
+- Parte 2 (CRUD MongoDB): https://www.youtube.com/watch?v=DSG33inJFAE
 
 ## Preparação
 
