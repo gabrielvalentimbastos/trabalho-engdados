@@ -10,6 +10,10 @@ Professor: André Britto de Carvalho
 
 O esquema relacional usado é o da disciplina: [`sql/universidade-dump-engdados.sql`](sql/universidade-dump-engdados.sql).
 
+## Vídeos
+
+- Parte 1 (CRUD PostgreSQL) e parte 2 (CRUD MongoDB): _link do vídeo_
+
 ## Preparação
 
 ```bash
@@ -26,6 +30,9 @@ python main_postgres.py
 - Opção **0**: cria o schema `universidade` com as 16 tabelas e os dados do dump.
 - Opções **1 a 4**: inserir, listar, atualizar e remover em `usuario`, `professor`, `turma` e `leciona`.
 - Opção **D**: demonstração automática (INSERT → READ → UPDATE → DELETE nas quatro tabelas).
+
+O usuário de acesso do professor (`professor` / `professor`) é criado com
+[`sql/00_usuario_professor.sql`](sql/00_usuario_professor.sql), depois da opção 0.
 
 Depois de cada operação o programa consulta o banco e mostra a linha afetada. É o efeito
 da operação, pedido no vídeo.
