@@ -1,0 +1,70 @@
+{
+  "metadataBaseFolder": "${PROJECT_HOME}/metadata",
+  "unitTestsBasePath": "${PROJECT_HOME}",
+  "dataSetsCsvFolder": "${PROJECT_HOME}/datasets",
+  "enforcingExecutionInHome": true,
+  "config": {
+    "variables": [
+      {
+        "name": "PG_HOST",
+        "value": "seu-banco.xxxxxxxx.us-east-1.rds.amazonaws.com",
+        "description": "Endpoint do RDS"
+      },
+      {
+        "name": "PG_PORT",
+        "value": "5432",
+        "description": ""
+      },
+      {
+        "name": "PG_DB_UNIVERSIDADE",
+        "value": "postgres",
+        "description": "Database com o schema universidade (parte 1)"
+      },
+      {
+        "name": "DW_DB",
+        "value": "dw_universidade",
+        "description": "Database do esquema estrela"
+      },
+      {
+        "name": "ETL_USER",
+        "value": "etl_hop",
+        "description": "Usuário criado para o ETL"
+      },
+      {
+        "name": "ETL_PASSWORD",
+        "value": "TROQUE_ESTA_SENHA",
+        "description": ""
+      },
+      {
+        "name": "MONGO_HOST",
+        "value": "IP_PUBLICO_DO_EC2",
+        "description": "MongoDB da parte 2"
+      },
+      {
+        "name": "MONGO_PORT",
+        "value": "27017",
+        "description": ""
+      },
+      {
+        "name": "MONGO_DB",
+        "value": "universidade_nosql",
+        "description": ""
+      },
+      {
+        "name": "MONGO_AUTH_DB",
+        "value": "admin",
+        "description": ""
+      },
+      {
+        "name": "MONGO_USER",
+        "value": "etl_hop",
+        "description": "Usuário com role read no universidade_nosql"
+      },
+      {
+        "name": "MONGO_PASSWORD",
+        "value": "TROQUE_ESTA_SENHA",
+        "description": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+# Instala o plugin MongoDB (MongoDB Input + conexão), que desde o Hop 2.20 é opcional.
+# Na pasta de instalação do Hop:
+#   hop.bat marketplace apply -f <caminho>\plugin-mongodb.yaml
+# Depois reinicie o Hop.
+version: "1.0"
+hopVersion: "2.20.0"
+enforceOnRun: false
+plugins:
+ - artifactId: hop-tech-mongodb

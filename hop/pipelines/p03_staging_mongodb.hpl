@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pipeline>
+  <info>
+    <name>p03_staging_mongodb</name>
+    <name_sync_with_filename>Y</name_sync_with_filename>
+    <description>Calcula no MongoDB (parte 2) matriculados, média, aprovados e reprovados por turma.</description>
+    <extended_description/>
+    <pipeline_version/>
+    <pipeline_type>Normal</pipeline_type>
+    <pipeline_status>0</pipeline_status>
+    <parameters>
+    </parameters>
+    <capture_transform_performance>N</capture_transform_performance>
+    <transform_performance_capturing_delay>1000</transform_performance_capturing_delay>
+    <transform_performance_capturing_size_limit>100</transform_performance_capturing_size_limit>
+    <created_user>-</created_user>
+    <created_date>2026/12/05 12:00:00.000</created_date>
+    <modified_user>-</modified_user>
+    <modified_date>2026/12/05 12:00:00.000</modified_date>
+  </info>
+  <notepads>
+  </notepads>
+  <order>
+    <hop>
+      <from>MongoDB turmas (métricas de notas)</from>
+      <to>stg.mongo_turma_metricas</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <transform>
+    <name>MongoDB turmas (métricas de notas)</name>
+    <type>MongoDbInput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>universidade_mongo</connection>
+    <fields_name/>
+    <collection>turmas</collection>
+    <json_field_name>json</json_field_name>
+    <json_query>{ &quot;$project&quot;: {
+    &quot;_id&quot;: 0,
+    &quot;id_turma&quot;: &quot;$_id&quot;,
+    &quot;qtd_matriculados&quot;: { &quot;$size&quot;: &quot;$matriculas&quot; },
+    &quot;media_notas&quot;: { &quot;$avg&quot;: &quot;$matriculas.nota&quot; },
+    &quot;qtd_aprovados&quot;: { &quot;$size&quot;: { &quot;$filter&quot;: { &quot;input&quot;: &quot;$matriculas&quot;, &quot;as&quot;: &quot;m&quot;,
+        &quot;cond&quot;: { &quot;$and&quot;: [ { &quot;$ne&quot;: [ &quot;$$m.nota&quot;, null ] }, { &quot;$gte&quot;: [ &quot;$$m.nota&quot;, 5 ] } ] } } } },
+    &quot;qtd_reprovados&quot;: { &quot;$size&quot;: { &quot;$filter&quot;: { &quot;input&quot;: &quot;$matriculas&quot;, &quot;as&quot;: &quot;m&quot;,
+        &quot;cond&quot;: { &quot;$and&quot;: [ { &quot;$ne&quot;: [ &quot;$$m.nota&quot;, null ] }, { &quot;$lt&quot;: [ &quot;$$m.nota&quot;, 5 ] } ] } } } },
+    &quot;qtd_com_nota&quot;: { &quot;$size&quot;: { &quot;$filter&quot;: { &quot;input&quot;: &quot;$matriculas&quot;, &quot;as&quot;: &quot;m&quot;,
+        &quot;cond&quot;: { &quot;$ne&quot;: [ &quot;$$m.nota&quot;, null ] } } } }
+} },
+{ &quot;$project&quot;: {
+    &quot;id_turma&quot;: 1, &quot;qtd_matriculados&quot;: 1, &quot;media_notas&quot;: 1,
+    &quot;qtd_aprovados&quot;:  { &quot;$cond&quot;: [ { &quot;$gt&quot;: [ &quot;$qtd_com_nota&quot;, 0 ] }, &quot;$qtd_aprovados&quot;,  null ] },
+    &quot;qtd_reprovados&quot;: { &quot;$cond&quot;: [ { &quot;$gt&quot;: [ &quot;$qtd_com_nota&quot;, 0 ] }, &quot;$qtd_reprovados&quot;, null ] }
+} }</json_query>
+    <output_json>N</output_json>
+    <query_is_pipeline>Y</query_is_pipeline>
+    <execute_for_each_row>N</execute_for_each_row>
+    <mongo_fields>
+      <mongo_field>
+        <field_name>id_turma</field_name>
+        <field_path>id_turma</field_path>
+        <field_type>Integer</field_type>
+      </mongo_field>
+      <mongo_field>
+        <field_name>qtd_matriculados</field_name>
+        <field_path>qtd_matriculados</field_path>
+        <field_type>Integer</field_type>
+      </mongo_field>
+      <mongo_field>
+        <field_name>media_notas</field_name>
+        <field_path>media_notas</field_path>
+        <field_type>Number</field_type>
+      </mongo_field>
+      <mongo_field>
+        <field_name>qtd_aprovados</field_name>
+        <field_path>qtd_aprovados</field_path>
+        <field_type>Integer</field_type>
+      </mongo_field>
+      <mongo_field>
+        <field_name>qtd_reprovados</field_name>
+        <field_path>qtd_reprovados</field_path>
+        <field_type>Integer</field_type>
+      </mongo_field>
+    </mongo_fields>
+    <attributes/>
+    <GUI>
+      <xloc>96</xloc>
+      <yloc>96</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>stg.mongo_turma_metricas</name>
+    <type>TableOutput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <commit>1000</commit>
+    <connection>dw_estrela</connection>
+    <fields/>
+    <return_field/>
+    <ignore_errors>N</ignore_errors>
+    <only_when_have_rows>N</only_when_have_rows>
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field/>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <return_keys>N</return_keys>
+    <schema>stg</schema>
+    <specify_fields>N</specify_fields>
+    <table>mongo_turma_metricas</table>
+    <tablename_field/>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_in_table>Y</tablename_in_table>
+    <truncate>N</truncate>
+    <use_batch>Y</use_batch>
+    <attributes/>
+    <GUI>
+      <xloc>400</xloc>
+      <yloc>96</yloc>
+    </GUI>
+  </transform>
+  <transform_error_handling>
+  </transform_error_handling>
+  <attributes/>
+</pipeline>
